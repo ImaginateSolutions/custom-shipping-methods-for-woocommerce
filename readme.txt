@@ -25,6 +25,28 @@ In each custom shipping method's **cost calculation formula** you can use these 
 * **`[fee]`** - percentage based **fees**,
 * **`[round]`** - **rounding**.
 
+The `[fee]` shortcode calculates a percentage of the cost passed to the current
+shipping calculation. For the main formula this is the package contents cost;
+for a shipping-class formula it is the total of the products in that class.
+`min_fee` and `max_fee` apply to the calculated fee itself, before the rest of
+the arithmetic in the cost formula. Empty limit attributes are ignored.
+
+For example:
+
+* `[fee percent="10" min_fee="20"]` returns 20 when the contents cost is 100
+  (10%, raised to the minimum), and 30 when the contents cost is 300.
+* `[fee percent="10" min_fee="20" max_fee="50"]` returns 50 when the contents
+  cost is 1000 (10%, lowered to the maximum).
+* `5 + [fee percent="10"]` adds a fixed 5 to 10% of the contents cost.
+
+= Creating multiple shipping methods =
+
+Open **WooCommerce > Settings > Shipping**, edit a shipping zone, and choose
+**Add shipping method**. Select **Custom Shipping**, then repeat the same step
+for each additional method. Each method instance has its own title, cost
+formula and availability rules. If the store has no shipping zone yet, create
+one first and add the method to that zone.
+
 > I had been looking for a plugin for hours and days that would give me the options I was looking for and this has succeeded. In addition to all that, i needed an extra option and these guys added it overnight, impeccable attention, friendly and fast. Sincerely anything i need about plugins I will talk to them to see if they have it or if they can develop it.
 >
 > **Everything I need and fantastic support!**
