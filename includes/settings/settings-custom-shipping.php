@@ -303,54 +303,48 @@ $settings = array_merge(
 		),
 		'incl_product'         => array(
 			'title'       => __( 'Required products', 'custom-shipping-methods-for-woocommerce' ),
-			'type'        => 'text',
-			'description' => __( 'Selected products must be in cart for shipping method to be available.', 'custom-shipping-methods-for-woocommerce' ) . ' ' .
-				__( 'Set as comma separated product IDs.', 'custom-shipping-methods-for-woocommerce' ) . $availability_extra_desc_blank,
+			'type'        => 'availability_search',
+			'description' => __( 'Selected products must be in cart for shipping method to be available.', 'custom-shipping-methods-for-woocommerce' ) . $availability_extra_desc_blank,
 			'default'     => '',
 			'desc_tip'    => true,
 			'css'         => 'width:100%',
 		),
 		'excl_product'         => array(
 			'title'       => __( 'Excluded products', 'custom-shipping-methods-for-woocommerce' ),
-			'type'        => 'text',
-			'description' => __( 'None of the selected products must be in cart for shipping method to be available.', 'custom-shipping-methods-for-woocommerce' ) . ' ' .
-				__( 'Set as comma separated product IDs.', 'custom-shipping-methods-for-woocommerce' ) . $availability_extra_desc_blank,
+			'type'        => 'availability_search',
+			'description' => __( 'None of the selected products must be in cart for shipping method to be available.', 'custom-shipping-methods-for-woocommerce' ) . $availability_extra_desc_blank,
 			'default'     => '',
 			'desc_tip'    => true,
 			'css'         => 'width:100%',
 		),
 		'incl_product_cat'     => array(
 			'title'       => __( 'Required product categories', 'custom-shipping-methods-for-woocommerce' ),
-			'type'        => 'text',
-			'description' => __( 'Selected product categories must be in cart for shipping method to be available.', 'custom-shipping-methods-for-woocommerce' ) . ' ' .
-				__( 'Set as comma separated product category IDs.', 'custom-shipping-methods-for-woocommerce' ) . $availability_extra_desc_blank,
+			'type'        => 'availability_search',
+			'description' => __( 'Selected product categories must be in cart for shipping method to be available.', 'custom-shipping-methods-for-woocommerce' ) . $availability_extra_desc_blank,
 			'default'     => '',
 			'desc_tip'    => true,
 			'css'         => 'width:100%',
 		),
 		'excl_product_cat'     => array(
 			'title'       => __( 'Excluded product categories', 'custom-shipping-methods-for-woocommerce' ),
-			'type'        => 'text',
-			'description' => __( 'None of the selected product categories must be in cart for shipping method to be available.', 'custom-shipping-methods-for-woocommerce' ) . ' ' .
-				__( 'Set as comma separated product category IDs.', 'custom-shipping-methods-for-woocommerce' ) . $availability_extra_desc_blank,
+			'type'        => 'availability_search',
+			'description' => __( 'None of the selected product categories must be in cart for shipping method to be available.', 'custom-shipping-methods-for-woocommerce' ) . $availability_extra_desc_blank,
 			'default'     => '',
 			'desc_tip'    => true,
 			'css'         => 'width:100%',
 		),
 		'incl_product_tag'     => array(
 			'title'       => __( 'Required product tags', 'custom-shipping-methods-for-woocommerce' ),
-			'type'        => 'text',
-			'description' => __( 'Selected product tags must be in cart for shipping method to be available.', 'custom-shipping-methods-for-woocommerce' ) . ' ' .
-				__( 'Set as comma separated product tag IDs.', 'custom-shipping-methods-for-woocommerce' ) . $availability_extra_desc_blank,
+			'type'        => 'availability_search',
+			'description' => __( 'Selected product tags must be in cart for shipping method to be available.', 'custom-shipping-methods-for-woocommerce' ) . $availability_extra_desc_blank,
 			'default'     => '',
 			'desc_tip'    => true,
 			'css'         => 'width:100%',
 		),
 		'excl_product_tag'     => array(
 			'title'       => __( 'Excluded product tags', 'custom-shipping-methods-for-woocommerce' ),
-			'type'        => 'text',
-			'description' => __( 'None of the selected product tags must be in cart for shipping method to be available.', 'custom-shipping-methods-for-woocommerce' ) . ' ' .
-				__( 'Set as comma separated product tag IDs.', 'custom-shipping-methods-for-woocommerce' ) . $availability_extra_desc_blank,
+			'type'        => 'availability_search',
+			'description' => __( 'None of the selected product tags must be in cart for shipping method to be available.', 'custom-shipping-methods-for-woocommerce' ) . $availability_extra_desc_blank,
 			'default'     => '',
 			'desc_tip'    => true,
 			'css'         => 'width:100%',
