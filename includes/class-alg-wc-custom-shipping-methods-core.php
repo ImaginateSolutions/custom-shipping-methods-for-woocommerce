@@ -38,6 +38,9 @@ if ( ! class_exists( 'Alg_WC_Custom_Shipping_Methods_Core' ) ) :
 				// Init.
 				add_action( 'init', array( $this, 'init_custom_shipping' ) );
 
+				add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_availability_search' ) );
+				add_action( 'wp_ajax_alg_wc_shipping_availability_search', array( $this, 'search_availability_items' ) );
+
 				// Evaluate shipping cost.
 				add_filter( 'alg_wc_custom_shipping_methods_evaluate_cost_replace', array( $this, 'add_evaluate_cost_custom_values' ), 10, 2 );
 				add_filter( 'alg_wc_custom_shipping_methods_evaluate_cost_shortcodes', array( $this, 'add_evaluate_cost_shortcodes' ) );
@@ -64,6 +67,77 @@ if ( ! class_exists( 'Alg_WC_Custom_Shipping_Methods_Core' ) ) :
 				add_filter( 'woocommerce_get_return_url', array( $this, 'change_order_return_url' ), PHP_INT_MAX, 2 );
 
 			}
+		}
+
+		/**
+		 * Load the selectors only on WooCommerce shipping settings.
+		 *
+		 * @param string $hook_suffix Current admin screen hook.
+		 */
+		public function enqueue_availability_search( $hook_suffix ) {
+			// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only tab check.
+			if ( 'woocommerce_page_wc-settings' !== $hook_suffix || ! isset( $_GET['tab'] ) || 'shipping' !== $_GET['tab'] ) {
+				return;
+			}
+
+			$handle = 'alg-wc-shipping-availability';
+			wp_enqueue_script(
+				$handle,
+				alg_wc_custom_shipping_methods()->plugin_url() . '/includes/js/alg-wc-shipping-availability.js',
+				array( 'jquery', 'selectWoo' ),
+				(string) filemtime( __DIR__ . '/js/alg-wc-shipping-availability.js' ),
+				true
+			);
+			wp_localize_script(
+				$handle,
+				'algWCShippingAvailability',
+				array(
+					'nonce'       => wp_create_nonce( 'alg-wc-shipping-availability-search' ),
+					'placeholder' => __( 'Search by name…', 'custom-shipping-methods-for-woocommerce' ),
+					/* translators: 1: product, category, or tag name. 2: its ID. */
+					'itemLabel'   => __( '%1$s (#%2$s)', 'custom-shipping-methods-for-woocommerce' ),
+				)
+			);
+		}
+
+		/**
+		 * Return matching names and IDs for the Availability selectors.
+		 */
+		public function search_availability_items() {
+			check_ajax_referer( 'alg-wc-shipping-availability-search', 'security' );
+			if ( ! current_user_can( 'manage_woocommerce' ) ) {
+				wp_send_json_error( null, 403 );
+			}
+
+			$source = isset( $_GET['source'] ) && is_string( $_GET['source'] ) ? sanitize_key( wp_unslash( $_GET['source'] ) ) : '';
+			$search = isset( $_GET['term'] ) && is_string( $_GET['term'] ) ? sanitize_text_field( wp_unslash( $_GET['term'] ) ) : '';
+			$results = array();
+
+			if ( '' !== $search && 'product' === $source ) {
+				$ids = WC_Data_Store::load( 'product' )->search_products( $search, '', false, false, 30 );
+				foreach ( $ids as $id ) {
+					$product = wc_get_product( $id );
+					if ( $product && wc_products_array_filter_readable( $product ) ) {
+						$results[] = array( 'id' => (string) $id, 'text' => $product->get_name() );
+					}
+				}
+			} elseif ( '' !== $search && in_array( $source, array( 'product_cat', 'product_tag' ), true ) ) {
+				$terms = get_terms(
+					array(
+						'taxonomy'   => $source,
+						'name__like' => $search,
+						'hide_empty' => false,
+						'number'     => 30,
+					)
+				);
+				if ( ! is_wp_error( $terms ) ) {
+					foreach ( $terms as $term ) {
+						$results[] = array( 'id' => (string) $term->term_id, 'text' => $term->name );
+					}
+				}
+			}
+
+			wp_send_json( array( 'results' => $results ) );
 		}
 
 		/**

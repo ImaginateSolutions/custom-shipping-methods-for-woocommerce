@@ -236,6 +236,47 @@ if ( ! class_exists( 'WC_Shipping_Alg_Custom' ) ) :
 		}
 
 		/**
+		 * Supply saved option labels alongside the original settings input.
+		 *
+		 * @param string $key  Field key.
+		 * @param array  $data Field settings.
+		 * @return string
+		 */
+		public function generate_availability_search_html( $key, $data ) {
+			$source  = substr( $key, 5 );
+			$choices = array();
+			$ids     = array_unique( array_map( 'trim', explode( ',', (string) $this->get_option( $key ) ) ) );
+
+			foreach ( $ids as $id ) {
+				if ( '' === $id ) {
+					continue;
+				}
+
+				$name = '';
+				if ( (string) (int) $id === $id && (int) $id > 0 ) {
+					if ( 'product' === $source ) {
+						$product = wc_get_product( (int) $id );
+						$name    = $product ? $product->get_name() : '';
+					} else {
+						$term = get_term( (int) $id, $source );
+						$name = $term && ! is_wp_error( $term ) ? $term->name : '';
+					}
+				}
+
+				$choices[] = array(
+					'id'   => $id,
+					'text' => '' !== $name ? $name : __( 'Unavailable item', 'custom-shipping-methods-for-woocommerce' ),
+				);
+			}
+
+			$data['type'] = 'text';
+			$data['custom_attributes']['data-alg-availability-source']  = $source;
+			$data['custom_attributes']['data-alg-availability-choices'] = wp_json_encode( $choices, JSON_HEX_AMP | JSON_HEX_TAG );
+
+			return $this->generate_text_html( $key, $data );
+		}
+
+		/**
 		 * Get package products data.
 		 *
 		 * @param mixed  $products Products List.
