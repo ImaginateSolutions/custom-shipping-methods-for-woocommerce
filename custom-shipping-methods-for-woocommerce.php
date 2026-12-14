@@ -3,13 +3,13 @@
  * Plugin Name: Custom Shipping Methods for WooCommerce
  * Plugin URI: https://imaginate-solutions.com/downloads/custom-shipping-methods-for-woocommerce/
  * Description: Add custom shipping methods to WooCommerce.
- * Version: 1.9.1
+ * Version: 1.10.0
  * Author: Imaginate Solutions
  * Author URI: https://imaginate-solutions.com
  * Text Domain: custom-shipping-methods-for-woocommerce
  * Domain Path: /langs
- * Copyright: © 2023 Imaginate Solutions
- * WC tested up to: 8.2
+ * Copyright: © 2026 Imaginate Solutions
+ * WC tested up to: 11
  * License: GNU General Public License v3.0
  * License URI: http://www.gnu.org/licenses/gpl-3.0.html
  *
@@ -19,6 +19,15 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly.
 }
+
+// Let Pro define the shared plugin class when both editions are active.
+$alg_csm_pro_entry = 'custom-shipping-methods-for-woocommerce-pro/custom-shipping-methods-for-woocommerce-pro.php';
+$alg_csm_active_plugins = (array) apply_filters( 'active_plugins', (array) get_option( 'active_plugins', array() ) );
+if ( in_array( $alg_csm_pro_entry, $alg_csm_active_plugins, true ) ||
+	( is_multisite() && array_key_exists( $alg_csm_pro_entry, (array) get_site_option( 'active_sitewide_plugins', array() ) ) ) ) {
+	return;
+}
+unset( $alg_csm_pro_entry, $alg_csm_active_plugins );
 
 if ( ! class_exists( 'Alg_WC_Custom_Shipping_Methods' ) ) :
 
@@ -37,7 +46,7 @@ if ( ! class_exists( 'Alg_WC_Custom_Shipping_Methods' ) ) :
 		 * @var   string
 		 * @since 1.0.0
 		 */
-		public $version = '1.9.1';
+		public $version = '1.10.0';
 
 		/**
 		 * Single instance of class.
@@ -97,6 +106,10 @@ if ( ! class_exists( 'Alg_WC_Custom_Shipping_Methods' ) ) :
 
 			// Include required files.
 			$this->includes();
+
+			// Usage reporting uses the same consent preference in both editions.
+			require_once __DIR__ . '/includes/class-alg-csm-usage-tracking.php';
+			new Alg_CSM_Usage_Tracking( __FILE__, 'lite', $this->version );
 
 			// Admin.
 			if ( is_admin() ) {

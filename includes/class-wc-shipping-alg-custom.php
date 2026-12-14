@@ -259,7 +259,7 @@ if ( ! class_exists( 'WC_Shipping_Alg_Custom' ) ) :
 						$name    = $product ? $product->get_name() : '';
 					} else {
 						$term = get_term( (int) $id, $source );
-						$name = $term && ! is_wp_error( $term ) ? $term->name : '';
+						$name = $term && ! is_wp_error( $term ) ? html_entity_decode( $term->name, ENT_QUOTES | ENT_HTML5, 'UTF-8' ) : '';
 					}
 				}
 
@@ -530,7 +530,7 @@ if ( ! class_exists( 'WC_Shipping_Alg_Custom' ) ) :
 			}
 
 			// Add shipping class costs.
-			$shipping_classes = WC()->shipping->get_shipping_classes();
+			$shipping_classes = WC()->shipping()->get_shipping_classes();
 
 			if ( ! empty( $shipping_classes ) ) {
 				$found_shipping_classes = $this->find_shipping_classes( $package );

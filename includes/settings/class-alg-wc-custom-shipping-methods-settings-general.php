@@ -206,7 +206,7 @@ if ( ! class_exists( 'Alg_WC_Custom_Shipping_Methods_Settings_General' ) ) :
 				),
 			);
 
-			return array_merge( $plugin_settings, $admin_settings, $frontend_settings, $icon_and_desc_settings );
+			return array_merge( $plugin_settings, $admin_settings, $frontend_settings, $icon_and_desc_settings, Alg_CSM_Usage_Tracking::usage_settings() );
 		}
 
 	}
