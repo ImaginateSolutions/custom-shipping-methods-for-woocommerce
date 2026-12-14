@@ -31,14 +31,14 @@ $available_shortcodes = apply_filters(
 		sprintf(
 			// translators: %s Round Shortcode Example.
 			' (' . __( 'check examples %s', 'custom-shipping-methods-for-woocommerce' ) . ')',
-			'<a target="_blank" href="https://imaginate-solutions.com/docs/docs/understanding-the-functionality-of-the-cost-table/">' .
+			'<a target="_blank" href="https://docs.imaginate-solutions.com/docs/understanding-the-functionality-of-the-cost-table/">' .
 			__( 'here', 'custom-shipping-methods-for-woocommerce' ) . '</a>'
 		),
 		'[costs_table prop="qty" table="1-10|10-5|20-0"]' => __( 'costs table', 'custom-shipping-methods-for-woocommerce' ) .
 		sprintf(
 			// translators: %s Costs Table Example.
 			' (' . __( 'check examples %s', 'custom-shipping-methods-for-woocommerce' ) . ')',
-			'<a target="_blank" href="https://imaginate-solutions.com/docs/docs/understanding-the-functionality-of-the-cost-table/">' .
+			'<a target="_blank" href="https://docs.imaginate-solutions.com/docs/understanding-the-functionality-of-the-cost-table/">' .
 			__( 'here', 'custom-shipping-methods-for-woocommerce' ) . '</a>'
 		) .
 			apply_filters( 'alg_wc_custom_shipping_methods_settings', $pro_desc_short ),
@@ -46,7 +46,7 @@ $available_shortcodes = apply_filters(
 		sprintf(
 			// translators: %s Distance Shortcode Example.
 			' (' . __( 'check examples %s', 'custom-shipping-methods-for-woocommerce' ) . ')',
-			'<a target="_blank" href="https://imaginate-solutions.com/docs/docs/understanding-the-functionality-of-the-cost-table/">' .
+			'<a target="_blank" href="https://docs.imaginate-solutions.com/docs/understanding-the-functionality-of-the-cost-table/">' .
 			__( 'here', 'custom-shipping-methods-for-woocommerce' ) . '</a>'
 		) .
 			apply_filters( 'alg_wc_custom_shipping_methods_settings', $pro_desc_short ),
@@ -367,7 +367,7 @@ $settings = array_merge(
 );
 
 // Shipping class settings.
-$shipping_classes = WC()->shipping->get_shipping_classes();
+$shipping_classes = WC()->shipping()->get_shipping_classes();
 if ( ! empty( $shipping_classes ) ) {
 	$settings['class_costs'] = array(
 		'title'       => __( 'Shipping class costs', 'custom-shipping-methods-for-woocommerce' ),

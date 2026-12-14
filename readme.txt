@@ -1,9 +1,9 @@
 === Custom Shipping Methods for WooCommerce - Create Weight based Shipping, Conditional Shipping, Table Rate Shipping and much more ===
 Contributors: dhruvin, ImagiSol
 Tags: woocommerce, shipping, custom shipping, weight based shipping, conditional shipping, woocommerce shipping, shipping methods, advanced shipping, quantity shipping, shipping fees, fees, volume shipping, table rate shipping, own shipping, local shipping
-Requires at least: 4.4
-Requires PHP: 5.6
-Tested up to: 6.4
+Requires at least: 5.0
+Requires PHP: 8
+Tested up to: 7.2
 Stable tag: trunk
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -100,10 +100,33 @@ Also, add custom text with HTML for Free Shipping i.e Zero cost.
 6. Products, Categories and Tags rules.
 7. Shipping Class costs.
 
+== External Services ==
+
+Optional usage tracking sends a weekly report to Imaginate Solutions at https://imaginate-solutions.com/ to help improve Custom Shipping Methods. It is off by default. Go to WooCommerce > Settings > Custom Shipping Methods. In the Usage Tracking section just above Reset Settings, check or uncheck Allow Usage Tracking and save your changes.
+
+A report contains the product's plugin slug, a random installation ID, plugin edition and version, WordPress, WooCommerce and PHP major and minor versions, checkout type, a bucket for the count of enabled custom shipping methods, configured rule types, and the configured Google distance provider. Reports are limited to those fields. They are retained in the receiver's tables until removed by Imaginate Solutions.
+
+Declining saves the choice on your site. You can optionally enter an email address and separately select plugin release updates or a feedback follow-up. Submitting that form sends the product's plugin slug, email address, selected purpose and consent version to Imaginate Solutions. This information is stored separately from usage reports until removed.
+
+If you choose "Allow usage tracking and get 20% off", we also send your signed-in WordPress account email address, the plugin identifier, your random installation ID, and the consent version to Imaginate Solutions. The notice shows the delivery address before you opt in. The receiver uses the address to email a single-use coupon for any Imaginate Solutions plugin. The receiver retains a hash of the address for reward eligibility and clears the delivery address after mail acceptance or after delivery attempts end.
+
+[Imaginate Solutions Privacy Policy](https://imaginate-solutions.com/privacy-policy/)
+
 == Changelog ==
 
+= 1.10.0 =
+* Added searchable product, category, and tag fields for shipping rules, including draft products.
+* Added optional usage tracking and a separate opt-in form for plugin updates and feedback follow-up.
+* Added a 20% coupon for any Imaginate Solutions plugin, delivered to the opting-in administrator's WordPress account email.
+* Added the Allow Usage Tracking checkbox above Reset Settings and a documentation link in the opt-in notice.
+
+= 1.9.2 - 01/09/2026 =
+* Compatibility with WP 7.1
+* Compatibility with WooCommerce 11
+* Fixed legacy code for fetching Shipping classes.
+
 = 1.9.1 - 12/11/2023 =
-* Fixed an issue occuring due to inaccessible class
+* Fixed an issue occurring due to inaccessible class
 
 = 1.9.0 - 11/11/2023 =
 * Compatibility with HPOS

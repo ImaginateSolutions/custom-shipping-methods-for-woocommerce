@@ -114,7 +114,16 @@ if ( ! class_exists( 'Alg_WC_Custom_Shipping_Methods_Core' ) ) :
 			$results = array();
 
 			if ( '' !== $search && 'product' === $source ) {
-				$ids = WC_Data_Store::load( 'product' )->search_products( $search, '', false, false, 30 );
+				// Include drafts in this search while keeping WooCommerce's other status and visibility rules.
+				$include_drafts = static function ( $statuses ) {
+					return array_merge( $statuses, array( 'draft' ) );
+				};
+				add_filter( 'woocommerce_search_products_post_statuses', $include_drafts );
+				try {
+					$ids = WC_Data_Store::load( 'product' )->search_products( $search, '', false, false, 30 );
+				} finally {
+					remove_filter( 'woocommerce_search_products_post_statuses', $include_drafts );
+				}
 				foreach ( $ids as $id ) {
 					$product = wc_get_product( $id );
 					if ( $product && wc_products_array_filter_readable( $product ) ) {
@@ -122,22 +131,34 @@ if ( ! class_exists( 'Alg_WC_Custom_Shipping_Methods_Core' ) ) :
 					}
 				}
 			} elseif ( '' !== $search && in_array( $source, array( 'product_cat', 'product_tag' ), true ) ) {
-				$terms = get_terms(
-					array(
-						'taxonomy'   => $source,
-						'name__like' => $search,
-						'hide_empty' => false,
-						'number'     => 30,
-					)
-				);
-				if ( ! is_wp_error( $terms ) ) {
+				// WordPress can store ampersands as entities. Older imports can contain plain text.
+				$search_names = array_unique( array( $search, wp_kses_normalize_entities( $search ) ) );
+				foreach ( $search_names as $name ) {
+					$terms = get_terms(
+						array(
+							'taxonomy'   => $source,
+							'name__like' => $name,
+							'hide_empty' => false,
+							'exclude'    => array_keys( $results ),
+							'number'     => 30 - count( $results ),
+						)
+					);
+					if ( is_wp_error( $terms ) ) {
+						break;
+					}
 					foreach ( $terms as $term ) {
-						$results[] = array( 'id' => (string) $term->term_id, 'text' => $term->name );
+						$results[ $term->term_id ] = array(
+							'id'   => (string) $term->term_id,
+							'text' => html_entity_decode( $term->name, ENT_QUOTES | ENT_HTML5, 'UTF-8' ),
+						);
+					}
+					if ( count( $results ) >= 30 ) {
+						break;
 					}
 				}
 			}
 
-			wp_send_json( array( 'results' => $results ) );
+			wp_send_json( array( 'results' => array_values( $results ) ) );
 		}
 
 		/**
