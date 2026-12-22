@@ -159,6 +159,8 @@ if ( ! class_exists( 'Alg_WC_Custom_Shipping_Methods' ) ) :
 			add_filter( 'plugin_action_links_' . plugin_basename( __FILE__ ), array( $this, 'action_links' ) );
 			// Settings.
 			add_filter( 'woocommerce_get_settings_pages', array( $this, 'add_woocommerce_settings_tab' ) );
+			require_once __DIR__ . '/includes/class-alg-csm-shipping-simulator.php';
+			new Alg_CSM_Shipping_Simulator();
 			// Version update.
 			if ( get_option( 'alg_wc_custom_shipping_methods_version', '' ) !== $this->version ) {
 				add_action( 'admin_init', array( $this, 'version_updated' ) );

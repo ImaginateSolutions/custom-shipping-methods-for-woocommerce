@@ -85,6 +85,10 @@ if ( ! class_exists( 'Alg_WC_Custom_Shipping_Methods_Settings_General' ) ) :
 						__( 'Visit %s to set each method\'s options.', 'custom-shipping-methods-for-woocommerce' ),
 						'<a href="' . admin_url( 'admin.php?page=wc-settings&tab=shipping' ) . '">' .
 						__( 'WooCommerce > Settings > Shipping', 'custom-shipping-methods-for-woocommerce' ) . '</a>'
+					) . ' ' . sprintf(
+						/* translators: %s: link to the shipping simulator. */
+						__( 'Test your saved methods with the %s.', 'custom-shipping-methods-for-woocommerce' ),
+						'<a href="' . esc_url( admin_url( 'admin.php?page=alg-csm-shipping-simulator' ) ) . '">' . esc_html__( 'Shipping Simulator', 'custom-shipping-methods-for-woocommerce' ) . '</a>'
 					),
 				),
 				array(
